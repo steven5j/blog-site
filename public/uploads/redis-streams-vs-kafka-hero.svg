@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 750" width="1600" height="750" role="img" aria-label="Redis Streams vs Apache Kafka 架構對決">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="redisGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="kafkaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="750" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#334155" stroke-width="1" opacity="0.22">
+    <line x1="0" y1="150" x2="1600" y2="150"/>
+    <line x1="0" y1="300" x2="1600" y2="300"/>
+    <line x1="0" y1="450" x2="1600" y2="450"/>
+    <line x1="0" y1="600" x2="1600" y2="600"/>
+    <line x1="400" y1="0" x2="400" y2="750"/>
+    <line x1="800" y1="0" x2="800" y2="750"/>
+    <line x1="1200" y1="0" x2="1200" y2="750"/>
+  </g>
+
+  <!-- Title -->
+  <text x="800" y="82" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif" font-size="38" font-weight="800">Redis Streams vs. Apache Kafka</text>
+  <text x="800" y="124" text-anchor="middle" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif" font-size="20">記憶體輕量事件串流  ×  磁碟分散式追加日誌的選型邊界</text>
+
+  <!-- Left Card: Redis Streams -->
+  <g filter="url(#cardShadow)">
+    <rect x="90" y="175" width="620" height="495" rx="20" fill="#1e293b" stroke="#ef4444" stroke-width="2" stroke-opacity="0.7"/>
+    <rect x="90" y="175" width="620" height="72" rx="20" fill="url(#redisGrad)"/>
+    <rect x="90" y="220" width="620" height="27" fill="url(#redisGrad)"/>
+    <text x="400" y="222" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif" font-size="26" font-weight="800">Redis Streams（記憶體極速）</text>
+
+    <!-- Memory Pill -->
+    <rect x="130" y="275" width="540" height="58" rx="12" fill="#0f172a" stroke="#fca5a5" stroke-opacity="0.35"/>
+    <text x="155" y="310" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="18" font-weight="700">核心介質</text>
+    <text x="275" y="310" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18">RAM 記憶體（亞毫秒 &lt; 1ms · MAXLEN 截斷）</text>
+
+    <!-- Feature 1 -->
+    <rect x="130" y="352" width="540" height="58" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="155" y="387" fill="#f87171" font-family="system-ui, sans-serif" font-size="18" font-weight="700">保留週期</text>
+    <text x="275" y="387" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18">數小時 ～ 數天（短期滾動 · 數十 GB 內）</text>
+
+    <!-- Feature 2 -->
+    <rect x="130" y="429" width="540" height="58" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="155" y="464" fill="#f87171" font-family="system-ui, sans-serif" font-size="18" font-weight="700">擴展上限</text>
+    <text x="275" y="464" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18">單一 Stream 受限單 Master 節點 RAM / CPU</text>
+
+    <!-- Feature 3 -->
+    <rect x="130" y="506" width="540" height="58" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="155" y="541" fill="#f87171" font-family="system-ui, sans-serif" font-size="18" font-weight="700">最佳主場</text>
+    <text x="275" y="541" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18">微服務解耦、即時通知、輕量 EDA（低維運）</text>
+
+    <!-- Badge -->
+    <rect x="220" y="592" width="360" height="44" rx="22" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="400" y="620" text-anchor="middle" fill="#fecaca" font-family="system-ui, sans-serif" font-size="17" font-weight="700">滿足中小團隊 80%~90% 事件場景</text>
+  </g>
+
+  <!-- Center VS Circle -->
+  <g filter="url(#cardShadow)">
+    <circle cx="800" cy="422" r="46" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+    <text x="800" y="434" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="30" font-weight="900">VS</text>
+  </g>
+
+  <!-- Right Card: Apache Kafka -->
+  <g filter="url(#cardShadow)">
+    <rect x="890" y="175" width="620" height="495" rx="20" fill="#1e293b" stroke="#10b981" stroke-width="2" stroke-opacity="0.7"/>
+    <rect x="890" y="175" width="620" height="72" rx="20" fill="url(#kafkaGrad)"/>
+    <rect x="890" y="220" width="620" height="27" fill="url(#kafkaGrad)"/>
+    <text x="1200" y="222" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif" font-size="26" font-weight="800">Apache Kafka（磁碟日誌骨幹）</text>
+
+    <!-- Disk Pill -->
+    <rect x="930" y="275" width="540" height="58" rx="12" fill="#0f172a" stroke="#6ee7b7" stroke-opacity="0.35"/>
+    <text x="955" y="310" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="18" font-weight="700">核心介質</text>
+    <text x="1075" y="310" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18">循序磁碟 / S3 冷存（Zero-copy · 低成本）</text>
+
+    <!-- Feature 1 -->
+    <rect x="930" y="352" width="540" height="58" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="955" y="387" fill="#34d399" font-family="system-ui, sans-serif" font-size="18" font-weight="700">保留週期</text>
+    <text x="1075" y="387" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18">數週 ～ 數月（TB 級長期歸檔 · 歷史重播）</text>
+
+    <!-- Feature 2 -->
+    <rect x="930" y="429" width="540" height="58" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="955" y="464" fill="#34d399" font-family="system-ui, sans-serif" font-size="18" font-weight="700">擴展上限</text>
+    <text x="1075" y="464" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18">多 Partition 跨節點分散（十萬～百萬 TPS）</text>
+
+    <!-- Feature 3 -->
+    <rect x="930" y="506" width="540" height="58" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="955" y="541" fill="#34d399" font-family="system-ui, sans-serif" font-size="18" font-weight="700">最佳主場</text>
+    <text x="1075" y="541" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18">大數據湖、AI 特徵串流、跨部門核心匯流</text>
+
+    <!-- Badge -->
+    <rect x="1020" y="592" width="360" height="44" rx="22" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+    <text x="1200" y="620" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="17" font-weight="700">海量數據資產與企業級串流標準</text>
+  </g>
+</svg>
