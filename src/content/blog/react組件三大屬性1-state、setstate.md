@@ -3,7 +3,7 @@ title: "[React]組件三大屬性(1)-State、setState"
 description: "理解 state是組件對象最重要的屬性, 值是對象(可以包含多個key-value的組合) 組件被稱為&#82 [&hellip;]"
 pubDate: 2021-11-23
 topic: software
-series: javascript
+series: react
 tags:
   - React養成
   - 組件三大屬性

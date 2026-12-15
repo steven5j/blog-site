@@ -3,6 +3,7 @@ title: SOLID 原則
 description: "SOLID的目的主要是解決系統組件之間過強的相互依賴性 SOLID 是5大原則的簡稱，分別為： S Singl [&hellip;]"
 pubDate: 2024-06-01
 topic: software
+series: architecture
 heroImage: /public/uploads/wp/7245.png
 wpId: 7245
 slug: solid-7245

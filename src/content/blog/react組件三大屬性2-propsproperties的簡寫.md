@@ -3,7 +3,7 @@ title: "[React]組件三大屬性(2)-props(properties的簡寫)"
 description: "理解 每個組件對象都會有props(properties的簡寫)屬性 組件標籤的所有屬性都保存在props中 [&hellip;]"
 pubDate: 2021-11-28
 topic: software
-series: javascript
+series: react
 heroImage: /public/uploads/wp/6862.jpg
 wpId: 6862
 slug: react-2-propsproperties-6862

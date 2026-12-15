@@ -3,6 +3,7 @@ title: Neque adipiscing an cursus ante dapibus
 description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit [&hellip;]"
 pubDate: 2016-12-13
 topic: software
+draft: true
 heroImage: /public/uploads/wp/12.jpg
 wpId: 12
 legacyUrl: "https://wordpress-1652732-6572997.cloudwaysapps.com/2016/12/13/neque-adipiscing-an-cursus-ante-dapibus/"

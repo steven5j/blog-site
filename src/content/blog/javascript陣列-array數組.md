@@ -3,6 +3,7 @@ title: "[JavaScript]陣列 Array(數組)"
 description: "陣列有別於簡單變數類型（數值、字串和布林值），每次只能代表一個值，陣列為複雜變數類型之一，常用在需要同時儲存多 [&hellip;]"
 pubDate: 2021-04-22
 topic: software
+series: javascript
 heroImage: /public/uploads/wp/6091.jpg
 wpId: 6091
 slug: javascript-array-6091

@@ -2,7 +2,8 @@
 title: "[Blockchain][商業]Defi超優選-Raydium，DEX+IEO平台 賺取年化上百%新手教程"
 description: "視頻聊聊 基本簡介 Solana介紹 Solana 是由 前高通、英特爾和 Dropbox 的工程師們開發的高 [&hellip;]"
 pubDate: 2021-08-27
-topic: software
+topic: business
+series: fintech
 heroImage: /public/uploads/wp/6495.jpg
 wpId: 6495
 slug: blockchain-defi-raydium-dexieo-6495

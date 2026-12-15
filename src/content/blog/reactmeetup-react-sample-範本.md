@@ -3,7 +3,7 @@ title: "[React]meetup-react-sample 範本"
 description: "環境與版本 作業系統：Window10 64x | 版本：20H2 | OS組件：19042.1110 開發軟 [&hellip;]"
 pubDate: 2021-12-19
 topic: software
-series: javascript
+series: react
 heroImage: /public/uploads/wp/6925.png
 wpId: 6925
 slug: reactmeetup-react-sample-6925

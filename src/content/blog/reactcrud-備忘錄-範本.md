@@ -3,7 +3,7 @@ title: "[React]CRUD 備忘錄 範本"
 description: "網址 https://github.com/steven5j/Steven.ReactJsLab/tree/m [&hellip;]"
 pubDate: 2021-10-30
 topic: software
-series: javascript
+series: react
 heroImage: /public/uploads/wp/6762.png
 wpId: 6762
 slug: reactcrud-6762
