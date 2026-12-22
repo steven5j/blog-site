@@ -3,8 +3,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
-import { protectedUnlockApi } from './scripts/vite-protected-api.mjs';
-import { pagefindDev } from './scripts/vite-pagefind-dev.mjs';
+import { protectedUnlockApi } from './scripts/vite/protected-api.mjs';
+import { pagefindDev } from './scripts/vite/pagefind-dev.mjs';
 
 export default defineConfig({
   site: 'https://stevenjhu.com',

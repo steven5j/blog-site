@@ -13,10 +13,10 @@ import {
   parseFrontmatter,
   slugifyId,
   urlSlugFromEntry,
-} from './blog-slug.mjs';
+} from '../blog-slug.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const blogDir = path.join(__dirname, '..', 'src/content/blog');
+const blogDir = path.join(__dirname, '..', '..', 'src/content/blog');
 const dryRun = process.argv.includes('--dry-run');
 
 function insertSlugLine(yaml, slug) {

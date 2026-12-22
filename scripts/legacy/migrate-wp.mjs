@@ -12,14 +12,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isAsciiSlug, slugifyId } from './blog-slug.mjs';
+import { isAsciiSlug, slugifyId } from '../blog-slug.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '../..');
 const blogDir = path.join(root, 'src/content/blog');
 const mediaDir = path.join(root, 'public/uploads');
 const map = JSON.parse(
-  fs.readFileSync(path.join(__dirname, 'wp-category-map.json'), 'utf8'),
+  fs.readFileSync(path.join(__dirname, '..', 'wp-category-map.json'), 'utf8'),
 );
 
 const WP_API_BASE =

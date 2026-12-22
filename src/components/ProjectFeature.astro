@@ -1,9 +1,12 @@
 ---
+import ContentImage from '@/components/ContentImage.astro';
+import type { ContentImageSource } from '@/utils/permalinks';
+
 interface Props {
   title: string;
   summary: string;
   year?: number;
-  image?: string;
+  image?: ContentImageSource;
   link?: string;
   role?: string;
   outcomes?: string[];
@@ -38,21 +41,21 @@ const {
       image ? (
         link ? (
           <a href={link} class="block no-underline" aria-label={title}>
-            <img
+            <ContentImage
               src={image}
               alt=""
-              width="960"
-              height="540"
+              width={960}
+              height={540}
               class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"
               loading="lazy"
             />
           </a>
         ) : (
-          <img
+          <ContentImage
             src={image}
             alt=""
-            width="960"
-            height="540"
+            width={960}
+            height={540}
             class="aspect-[16/10] w-full object-cover"
             loading="lazy"
           />

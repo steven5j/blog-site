@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContentImage from '@/components/ContentImage.astro';
 import ProtectedContentGate from '@/components/islands/ProtectedContentGate';
-import { TOPIC_LABELS, type Topic } from '@/utils/permalinks';
+import {
+  siteAssetPath,
+  TOPIC_LABELS,
+  type ContentImageSource,
+  type Topic,
+} from '@/utils/permalinks';
 
 interface Props {
   title: string;
@@ -11,7 +17,7 @@ interface Props {
   tags?: string[];
   topic?: Topic;
   series?: string;
-  heroImage?: string;
+  heroImage?: ContentImageSource;
   jsonLd?: Record<string, unknown>[];
   protectedSlug?: string;
   protectedOnly?: boolean;
@@ -38,6 +44,7 @@ const {
 } = Astro.props;
 
 const showFooterGate = protectedSlug && !protectedInline && !protectedOnly;
+const ogImage = siteAssetPath(heroImage);
 
 const dateFmt = new Intl.DateTimeFormat('zh-TW', {
   year: 'numeric',
@@ -49,7 +56,7 @@ const dateFmt = new Intl.DateTimeFormat('zh-TW', {
 <BaseLayout
   title={title}
   description={description}
-  ogImage={heroImage}
+  ogImage={ogImage}
   type="article"
   jsonLd={jsonLd}
 >
@@ -134,11 +141,12 @@ const dateFmt = new Intl.DateTimeFormat('zh-TW', {
       {
         heroImage && !protectedOnly && (
           <figure class="mt-8 overflow-hidden border border-line bg-paper-elevated">
-            <img
+            <ContentImage
               src={heroImage}
               alt={title}
-              width="1920"
-              height="1080"
+              width={1920}
+              height={1080}
+              loading="eager"
               class="block h-auto w-full"
             />
           </figure>

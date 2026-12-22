@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import {
+  isImageMetadata,
+  siteAssetPath,
+  type ContentImageSource,
+} from '@/utils/permalinks';
+
+interface Props {
+  src: ContentImageSource;
+  alt: string;
+  width?: number;
+  height?: number;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  class: className,
+  loading = 'lazy',
+  decoding = 'async',
+} = Astro.props;
+
+const fallbackSrc = siteAssetPath(src);
+---
+
+{
+  isImageMetadata(src) ? (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      class={className}
+      loading={loading}
+      decoding={decoding}
+    />
+  ) : (
+    fallbackSrc && (
+      <img
+        src={fallbackSrc}
+        alt={alt}
+        width={width}
+        height={height}
+        class={className}
+        loading={loading}
+        decoding={decoding}
+      />
+    )
+  )
+}

@@ -15,7 +15,7 @@ tags:
   - 高併發
   - 分散式系統
 slug: evolution-from-database-to-event-streaming
-heroImage: /uploads/eda-evolution-hero.svg
+heroImage: /images/blog/evolution-from-database-to-event-streaming/hero.svg
 ---
 
 import Callout from '../../components/mdx/Callout.astro';
@@ -50,7 +50,7 @@ import Callout from '../../components/mdx/Callout.astro';
 軟體工程的架構更迭，往往遵循著「物理瓶頸浮現 ➔ 引入新抽象 ➔ 帶來新代價」的規律。
 
 <figure class="post-figure">
-  <img src="/uploads/eda-evolution-hero.svg" alt="高併發事件驅動架構三代演進：預存程序資料庫中心、AWS SQS 任務佇列到 Kafka 分散式事件串流" width="1600" height="750" loading="lazy" />
+  <img src="/images/blog/evolution-from-database-to-event-streaming/hero.svg" alt="高併發事件驅動架構三代演進：預存程序資料庫中心、AWS SQS 任務佇列到 Kafka 分散式事件串流" width="1600" height="750" loading="lazy" />
   <figcaption>高併發架構三代演進：從單體資料庫記憶體運算、非同步隊列削峰，到現代分散式事件串流與不可變日誌抽象。</figcaption>
 </figure>
 
@@ -154,7 +154,7 @@ import Callout from '../../components/mdx/Callout.astro';
 核心關聯資料庫要同步給搜尋引擎 Lucene、要傳送給圖資料庫做好友推薦、要批次寫入 Hadoop 做離線分析、又要串接到即時監控系統。每新增一個下游系統，就得從各個生產端重新拉一條專屬資料管線，維護成本呈 O(N²) 指數級爆炸，這就是著名的「義大利麵架構（Spaghetti Architecture）」。
 
 <figure class="post-figure">
-  <img src="/uploads/spaghetti-vs-event-stream.svg" alt="N² 義大利麵管線與以 Kafka 為中心的星狀解耦對比" width="1400" height="580" loading="lazy" />
+  <img src="/images/blog/evolution-from-database-to-event-streaming/spaghetti-vs-event-stream.svg" alt="N² 義大利麵管線與以 Kafka 為中心的星狀解耦對比" width="1400" height="580" loading="lazy" />
   <figcaption>點對點網狀拓撲（左）與以不可變日誌為中心的星狀解耦拓撲（右）：徹底解決各系統間 O(N²) 的緊密依賴與維護惡夢。</figcaption>
 </figure>
 

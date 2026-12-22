@@ -45,9 +45,10 @@ if (
 
 const { Content } = await render(post);
 const permalink = postHref(post);
-const heroImage = siteAssetPath(post.data.heroImage);
-const heroImageAbs = heroImage
-  ? new URL(heroImage, SITE.url).toString()
+const heroImage = post.data.heroImage;
+const heroImagePath = siteAssetPath(heroImage);
+const heroImageAbs = heroImagePath
+  ? new URL(heroImagePath, SITE.url).toString()
   : undefined;
 
 const jsonLd = [

@@ -23,6 +23,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
+  listContentEntries,
   postHrefFromParts,
   urlSlugFromEntry,
 } from './blog-slug.mjs';
@@ -280,11 +281,10 @@ function listMarkdown(dir) {
 }
 
 function collectBlog() {
-  const files = listMarkdown(path.join(root, 'src/content/blog'));
+  const files = listContentEntries(path.join(root, 'src/content/blog'));
   const entries = [];
-  for (const file of files) {
-    const id = path.basename(file).replace(/\.mdx?$/, '');
-    const raw = fs.readFileSync(file, 'utf8');
+  for (const { id, filePath } of files) {
+    const raw = fs.readFileSync(filePath, 'utf8');
     const { meta, body } = parseFrontmatter(raw);
     if (isTruthy(meta.draft) || isTruthy(meta.protectedOnly)) continue;
     const url = permalinkFromMeta(meta, id);

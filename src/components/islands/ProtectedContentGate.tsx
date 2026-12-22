@@ -34,6 +34,7 @@ export default function ProtectedContentGate({
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [locking, setLocking] = useState(false);
 
   const applyResponse = useCallback((data: UnlockResponse) => {
     if (data.unlocked && data.html) {
@@ -103,6 +104,23 @@ export default function ProtectedContentGate({
     }
   }
 
+  async function handleLock() {
+    setLocking(true);
+    try {
+      await fetch(`/api/unlock?slug=${encodeURIComponent(slug)}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+      });
+    } catch {
+      // Clear local UI state even if network request fails
+    } finally {
+      setHtml(null);
+      setError(null);
+      setPassword('');
+      setLocking(false);
+    }
+  }
+
   if (loading) {
     return (
       <div className="protected-gate protected-gate--loading" aria-live="polite">
@@ -113,13 +131,38 @@ export default function ProtectedContentGate({
 
   if (html) {
     return (
-      <div
-        ref={contentRef}
-        id="protected-content-start"
-        className="protected-body"
-        aria-live="polite"
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      <div ref={contentRef} id="protected-content-start" aria-live="polite">
+        <div className="protected-unlocked-bar">
+          <span className="protected-unlocked-bar__status">
+            已解鎖受保護內容
+          </span>
+          <button
+            type="button"
+            className="protected-lock-btn"
+            onClick={handleLock}
+            disabled={locking}
+          >
+            <svg
+              className="protected-lock-btn__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <span>{locking ? '上鎖中…' : '重新上鎖'}</span>
+          </button>
+        </div>
+        <div
+          className="prose-blog protected-body"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      </div>
     );
   }
 

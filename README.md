@@ -12,6 +12,87 @@
 - SEO：sitemap、JSON-LD、`llms.txt`
 - 部署：Cloudflare Pages
 
+## 專案架構與開發規範（Astro 業界標準）
+
+本專案採用 Astro 5 官方與業界內容站普遍遵循的 **「少量強制約定 + 高度自由」** 架構：保留 Astro/Cloudflare 的強制入口，其餘依職責分層。
+
+### 目錄總覽
+
+```text
+blog-site/
+├── public/                     # [官方約定] 原樣輸出到網站根路徑（不經 Astro 圖片壓縮）
+│   ├── _headers                # Cloudflare Pages 安全與快取標頭（必須在根目錄）
+│   ├── _redirects              # 自動產生之 301 轉址表（必須在根目錄）
+│   ├── robots.txt              # 爬蟲規則與 Sitemap 位置
+│   ├── llms.txt                # AI 爬蟲站點導覽
+│   ├── favicon.* / logo.png    # 站點圖示與品牌 Logo
+│   ├── og-default.*            # 預設 Open Graph 分享圖
+│   ├── images/                 # 固定路徑靜態圖（brand/、blog/<slug>/、projects/）
+│   └── uploads/wp/             # [唯讀歷史區] WordPress 遷移媒體，凍結路徑不再新增
+├── src/
+│   ├── pages/                  # [官方約定] 檔案系統路由
+│   ├── content.config.ts       # [Astro 5 標準] Content Layer API schema 與 loader
+│   ├── content/                # 結構化內容集合（blog / series / projects）
+│   ├── assets/                 # [業界標準] 全站共用、需經 Astro 自動最佳化（WebP/尺寸）的圖片
+│   ├── layouts/                # 頁面外框（BaseLayout、BlogPostLayout）
+│   ├── components/             # UI 元件
+│   │   ├── *.astro             # 靜態零 JS 元件（含 ContentImage.astro 等）
+│   │   ├── islands/            # React 互動孤島（*.tsx，搭配 client:* 指令）
+│   │   └── mdx/                # MDX 文章專用元件（Callout 等）
+│   ├── styles/                 # 全域樣式與 Tailwind tokens
+│   ├── utils/                  # 純函式工具（permalinks、seo、search-query）
+│   └── scripts/                # 瀏覽器端共用小腳本
+├── functions/                  # [Cloudflare Pages 規範] Edge API（/api/ask、/api/unlock）
+├── lib/                        # 跨執行環境共用邏輯（Vite dev 與 Cloudflare Functions 共用）
+├── protected-content/          # 密碼保護原文（位於 src/ 外，不進靜態輸出）
+└── scripts/                    # Node.js 建置與維運腳本
+    ├── vite/                   # Astro dev Vite 插件（pagefind-dev、protected-api）
+    └── legacy/                 # 一次性歷史遷移腳本（migrate-wp、assign-blog-slugs）
+```
+
+### 媒體與圖片放置規範
+
+`src/content.config.ts` 的 `blog.heroImage`、`series.coverImage`、`projects.image` 皆透過 `contentImage(image)` schema 同時支援 **固定路徑/外部網址（`/`、`https://`）** 與 **Astro 自動最佳化本地圖片（相對路徑 `./`、`../../assets/`）**，並由 `src/components/ContentImage.astro` 統一渲染：
+
+| 使用情境 | 建議位置 | Frontmatter / 引用寫法 | 優點 |
+| :--- | :--- | :--- | :--- |
+| **新文章（含多張專屬圖）** | **文章共置資料夾**<br>`src/content/blog/<slug>/` | `index.mdx` 內寫 `heroImage: ./hero.jpg`、`![](./diagram.png)` | 文章與圖片綁定管理；Astro 自動轉 WebP、壓縮並輸出正確寬高 |
+| **全站共用最佳化圖片** | `src/assets/` | 在 `.astro` 中 `import` 或文章用相對路徑引用 | 享 Astro Sharp 自動最佳化與 content hash 快取 |
+| **需要固定 URL 的靜態資源** | `public/images/blog/<slug>/`<br>`public/images/brand/` | `/images/blog/<slug>/hero.svg` | 適合 SVG 架構圖、OG 分享圖、外部連結需固定網址的檔案 |
+| **舊 WordPress 遷移圖片** | `public/uploads/wp/` | `/uploads/wp/xxxx.jpg` | **唯讀凍結區**：不搬動路徑避免舊文斷圖，也不再放入新圖 |
+
+> **原則**：新文章一律不再放入 `public/uploads/`。若為點陣圖（JPG/PNG），優先使用**文章共置資料夾**或 `src/assets/`；若需固定網址（如 SVG 或分享圖），則放入 `public/images/blog/<slug>/`。
+
+### 新文章建立規範
+
+`src/content/blog/` 同時支援「扁平檔」與「共置資料夾」（`scripts/generate-redirects.mjs` 與 `scripts/sync-rag.mjs` 皆已支援）：
+
+1. **純文字或無專屬圖片**：直接建立 `src/content/blog/<ascii-slug>.md`（或 `.mdx`）。
+2. **含專屬圖片或架構圖（推薦）**：建立資料夾 `src/content/blog/<ascii-slug>/index.mdx`，同層放置 `hero.jpg` 與配圖：
+   ```text
+   src/content/blog/my-new-post/
+   ├── index.mdx
+   ├── hero.jpg
+   └── architecture.svg
+   ```
+   ```yaml
+   ---
+   title: 文章標題
+   description: 摘要說明
+   pubDate: 2026-01-01
+   topic: software
+   heroImage: ./hero.jpg
+   ---
+   ```
+3. **檔名與 Slug**：新文章檔名／資料夾名一律使用 ASCII kebab-case（`a-z0-9-`），可省去額外填寫 `slug:` 欄位。
+
+### 元件與腳本分層原則
+
+- **靜態優先**：一般版面與展示元件寫在 `src/components/*.astro`（零前端 JS）。
+- **互動隔離**：需要瀏覽器狀態或第三方 React 套件的元件放入 `src/components/islands/*.tsx`，呼叫端依需求加上 `client:visible` / `client:idle` / `client:load`。
+- **MDX 元件**：文章內文專用區塊元件放入 `src/components/mdx/`。
+- **腳本區分**：建置必須依賴（`generate-redirects.mjs`、`prepare-protected.mjs`）與維運工具（`sync-rag.mjs`）放於 `scripts/` 並由 `package.json` 統一呼叫；開發用 Vite 插件置於 `scripts/vite/`；一次性歷史遷移腳本歸檔於 `scripts/legacy/`。
+
 ## 本機開發
 
 需求：Node.js 22（見 `.nvmrc`）

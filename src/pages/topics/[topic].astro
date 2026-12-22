@@ -42,7 +42,7 @@ const businessHero = {
   eyebrow: '商 業 · 產 業 · 資 產',
   title: '商業經驗',
   body: '各產業經銷、代理、顧問與現場經營的經驗筆記；亦含投資理財、職涯與房地產。下方依分類瀏覽，或點錨點直接跳到對應區塊。',
-  image: '/images/wp/business-hero.jpg',
+  image: '/images/brand/business-hero.jpg',
 } as const;
 
 const businessNav = [
@@ -91,14 +91,14 @@ const lifePanel = {
   eyebrow: '生 活 日 記',
   title: '生活心得體驗分享',
   body: '從高中畢業後，當時為了讓自己的未來更有前瞻性，開始認真的參與很多的聚會活動，還有參加社團，認識新朋友並學習成長，分享學習筆記，分享體驗生活。',
-  image: '/images/wp/life-hero.jpg',
+  image: '/images/brand/life-hero.jpg',
 } as const;
 
 const softwareHero = {
   eyebrow: '軟 體 工 程',
   title: '軟體工程筆記',
   body: '從 2019 年踏入程式與軟體科技產業以來的筆記與發展紀錄。作品集請至作品頁；主題合集請至系列頁；下方為本主題文章清單。',
-  image: '/images/wp/architecture.jpg',
+  image: '/images/brand/architecture.jpg',
 } as const;
 
 const softwareHubLinks = [
@@ -123,16 +123,16 @@ const softwareHubLinks = [
 ] as const;
 
 const softwareSeriesCovers: Record<string, string> = {
-  javascript: '/images/wp/javascript.jpg',
-  react: '/images/wp/react.jpg',
-  frontend: '/images/wp/frontend.jpg',
-  csharp: '/images/wp/csharp.jpg',
-  sql: '/images/wp/rdbms.jpg',
-  android: '/images/wp/android.jpg',
-  mis: '/images/wp/mis.jpg',
-  architecture: '/images/wp/architecture.jpg',
-  python: '/images/wp/study-notes.jpg',
-  portfolio: '/images/wp/project.jpg',
+  javascript: '/images/brand/javascript.jpg',
+  react: '/images/brand/react.jpg',
+  frontend: '/images/brand/frontend.jpg',
+  csharp: '/images/brand/csharp.jpg',
+  sql: '/images/brand/rdbms.jpg',
+  android: '/images/brand/android.jpg',
+  mis: '/images/brand/mis.jpg',
+  architecture: '/images/brand/architecture.jpg',
+  python: '/images/brand/study-notes.jpg',
+  portfolio: '/images/brand/project.jpg',
 };
 ---
 
@@ -233,7 +233,7 @@ const softwareSeriesCovers: Record<string, string> = {
                       >
                         <div
                           class="h-16 w-24 shrink-0 bg-cover bg-center"
-                          style={`background-image: url('${softwareSeriesCovers[s.id] || '/images/wp/study-notes.jpg'}')`}
+                          style={`background-image: url('${softwareSeriesCovers[s.id] || '/images/brand/study-notes.jpg'}')`}
                           aria-hidden="true"
                         />
                         <div class="min-w-0">

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   datePartsFromPubDate,
+  listContentEntries,
   parseFrontmatter,
   postHrefFromParts,
   urlSlugFromEntry,
@@ -32,10 +33,8 @@ function addRedirect(from, to) {
   }
 }
 
-for (const file of fs.readdirSync(blogDir)) {
-  if (!/\.(md|mdx)$/.test(file)) continue;
-  const id = file.replace(/\.(md|mdx)$/, '');
-  const raw = fs.readFileSync(path.join(blogDir, file), 'utf8');
+for (const { id, filePath } of listContentEntries(blogDir)) {
+  const raw = fs.readFileSync(filePath, 'utf8');
   const { meta } = parseFrontmatter(raw);
   if (meta.draft === 'true') continue;
   if (!meta.pubDate) continue;

@@ -12,7 +12,7 @@ tags:
   - 架構設計
   - DevOps
 slug: monolithic-vs-microservices-architecture
-heroImage: /uploads/monolith-vs-microservices-hero.svg
+heroImage: /images/blog/monolithic-vs-microservices-architecture/hero.svg
 ---
 
 import Callout from '../../components/mdx/Callout.astro';
@@ -42,7 +42,7 @@ import Callout from '../../components/mdx/Callout.astro';
 軟體架構的演進從不是憑空發生的，每一步變革都是為了解決「前一個時代最大的痛點」，卻也同時埋下了「下一個時代的新問題」。
 
 <figure class="post-figure">
-  <img src="/uploads/arch-history-evolution.svg" alt="軟體架構四階段歷史演進歷程：從傳統單體、面向服務架構 (SOA)、微服務狂潮到現代模組化單體與理性共識" width="1600" height="520" loading="lazy" />
+  <img src="/images/blog/monolithic-vs-microservices-architecture/arch-history-evolution.svg" alt="軟體架構四階段歷史演進歷程：從傳統單體、面向服務架構 (SOA)、微服務狂潮到現代模組化單體與理性共識" width="1600" height="520" loading="lazy" />
   <figcaption>軟體架構四階段演進：每一步變革皆為了解決前一代的痛點，卻也引入了新的架構取捨與邊界代價。</figcaption>
 </figure>
 
@@ -125,7 +125,7 @@ catch
 - 一旦中間某一個服務連線池爆滿或反應延遲，請求便會在呼叫鏈路上層層堵塞，最終引發全站資源耗盡的**連鎖雪崩（Cascading Outage）**。團隊必須額外建置超時控制（Timeout）、重試抖動（Retry with Jitter）、斷路器（Circuit Breaker）與隔艙（Bulkhead）模式。
 
 <figure class="post-figure">
-  <img src="/uploads/microservices-cascading-failure.svg" alt="單體進程內通訊 vs 微服務跨網路調用與連鎖雪崩效應對比" width="1400" height="580" loading="lazy" />
+  <img src="/images/blog/monolithic-vs-microservices-architecture/microservices-cascading-failure.svg" alt="單體進程內通訊 vs 微服務跨網路調用與連鎖雪崩效應對比" width="1400" height="580" loading="lazy" />
   <figcaption>進程內調用與原生 ACID 事務（左）對比跨網路調用延遲累積、連鎖雪崩與 Saga 補償代價（右）。</figcaption>
 </figure>
 
@@ -148,7 +148,7 @@ catch
 其核心哲學是：**「在物理部署上維持單體，在邏輯設計上堅持微服務的領域隔離。」**
 
 <figure class="post-figure">
-  <img src="/uploads/modular-monolith-pattern.svg" alt="模組化單體架構設計：單一進程部署、公開介面合約隔離與資料庫 Schema 劃分" width="1400" height="560" loading="lazy" />
+  <img src="/images/blog/monolithic-vs-microservices-architecture/modular-monolith-pattern.svg" alt="模組化單體架構設計：單一進程部署、公開介面合約隔離與資料庫 Schema 劃分" width="1400" height="560" loading="lazy" />
   <figcaption>模組化單體架構：在物理上維持單一部署單元與極速本地開發，在代碼與資料庫層面貫徹微服務級別的領域邊界隔離。</figcaption>
 </figure>
 
@@ -166,7 +166,7 @@ catch
 理解了演進脈絡、隱形代價與模組化單體之後，我們透過拓撲全景圖與 10 維度評估表，將三種架構在工程核心維度的取捨完整攤開：
 
 <figure class="post-figure">
-  <img src="/uploads/arch-three-architectures-compare.svg" alt="三大後端架構拓撲對比：傳統單體 vs 微型服務 vs 模組化單體" width="1600" height="680" loading="lazy" />
+  <img src="/images/blog/monolithic-vs-microservices-architecture/arch-three-architectures-compare.svg" alt="三大後端架構拓撲對比：傳統單體 vs 微型服務 vs 模組化單體" width="1600" height="680" loading="lazy" />
   <figcaption>三大架構拓撲全景對照：傳統單體的單一部署與本地 ACID 強一致性、微型服務的實體獨立自治與分散式治理，以及模組化單體的領域邏輯隔離與務實平衡。</figcaption>
 </figure>
 

@@ -13,3 +13,6 @@ export const onRequestGet: PagesFunction<Env> = async (context) =>
 
 export const onRequestPost: PagesFunction<Env> = async (context) =>
   handleUnlock(context.request, context.env);
+
+export const onRequestDelete: PagesFunction<Env> = async (context) =>
+  handleUnlock(context.request, context.env);

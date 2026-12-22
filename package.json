@@ -14,9 +14,9 @@
     "preview:cf": "npm run build && npx wrangler pages dev dist",
     "astro": "astro",
     "redirects": "node scripts/generate-redirects.mjs",
-    "assign:slugs": "node scripts/assign-blog-slugs.mjs",
-    "migrate:wp": "node --use-system-ca scripts/migrate-wp.mjs",
-    "migrate:wp:dry": "node --use-system-ca scripts/migrate-wp.mjs --dry-run --limit=5",
+    "assign:slugs": "node scripts/legacy/assign-blog-slugs.mjs",
+    "migrate:wp": "node --use-system-ca scripts/legacy/migrate-wp.mjs",
+    "migrate:wp:dry": "node --use-system-ca scripts/legacy/migrate-wp.mjs --dry-run --limit=5",
     "sync:rag": "node scripts/sync-rag.mjs",
     "sync:rag:upload": "node scripts/sync-rag.mjs --upload"
   },
@@ -36,6 +36,6 @@
   },
   "devDependencies": {
     "pagefind": "^1.5.0",
-    "wrangler": "^4.24.0"
+    "wrangler": "^4.176.2"
   }
 }

@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "uploads");
+const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "images", "blog", "https-tls-e2ee-p2pe");
 
 function ent(s) {
   return [...s].map((ch) => {

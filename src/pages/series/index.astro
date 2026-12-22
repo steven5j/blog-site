@@ -9,16 +9,16 @@ const seriesList = (await getCollection('series')).sort(
 );
 
 const seriesCovers: Record<string, string> = {
-  architecture: '/images/wp/architecture.jpg',
-  javascript: '/images/wp/javascript.jpg',
-  react: '/images/wp/react.jpg',
-  frontend: '/images/wp/frontend.jpg',
-  csharp: '/images/wp/csharp.jpg',
-  sql: '/images/wp/rdbms.jpg',
-  android: '/images/wp/android.jpg',
-  mis: '/images/wp/mis.jpg',
-  portfolio: '/images/wp/project.jpg',
-  'real-estate': '/images/wp/social-life.jpg',
+  architecture: '/images/brand/architecture.jpg',
+  javascript: '/images/brand/javascript.jpg',
+  react: '/images/brand/react.jpg',
+  frontend: '/images/brand/frontend.jpg',
+  csharp: '/images/brand/csharp.jpg',
+  sql: '/images/brand/rdbms.jpg',
+  android: '/images/brand/android.jpg',
+  mis: '/images/brand/mis.jpg',
+  portfolio: '/images/brand/project.jpg',
+  'real-estate': '/images/brand/social-life.jpg',
 };
 ---
 
@@ -28,7 +28,7 @@ const seriesCovers: Record<string, string> = {
 >
   <div
     class="page-banner"
-    style="background-image: url('/images/wp/study-notes.jpg')"
+    style="background-image: url('/images/brand/study-notes.jpg')"
   >
     <div class="mx-auto w-full max-w-site px-5 py-16 sm:px-6 lg:px-8">
       <p class="text-xs font-semibold tracking-[0.25em] text-white/60 uppercase">
@@ -55,7 +55,7 @@ const seriesCovers: Record<string, string> = {
               >
                 <div
                   class="aspect-[16/10] bg-ink bg-cover bg-center"
-                  style={`background-image: url('${seriesCovers[s.id] || '/images/wp/study-notes.jpg'}')`}
+                  style={`background-image: url('${seriesCovers[s.id] || '/images/brand/study-notes.jpg'}')`}
                 />
                 <div class="p-5">
                   <p class="text-xs tracking-wide text-brand uppercase">

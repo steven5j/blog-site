@@ -1,6 +1,8 @@
 /**
  * ASCII URL slug helpers for blog posts (shared by assign + redirects + sync-rag).
  */
+import fs from 'node:fs';
+import path from 'node:path';
 
 /** Matches Cloudflare-safe path segments and content entry ids. */
 export const ASCII_SLUG_RE = /^[a-zA-Z0-9._~-]+$/;
@@ -96,4 +98,39 @@ export function parseFrontmatter(raw) {
     meta[m[1]] = value;
   }
   return { yaml, meta, body };
+}
+
+/**
+ * List content entries under a collection directory, supporting both
+ * flat files (`<slug>.md(x)`) and Astro co-located folders (`<slug>/index.md(x)`).
+ * Mirrors Astro 5 `glob()` loader's entry `id` derivation.
+ *
+ * @param {string} dir
+ * @returns {{ id: string; filePath: string }[]}
+ */
+export function listContentEntries(dir) {
+  if (!fs.existsSync(dir)) return [];
+  const results = [];
+
+  /** @param {string} currentDir @param {string} prefix */
+  function walk(currentDir, prefix) {
+    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
+      const fullPath = path.join(currentDir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath, prefix ? `${prefix}/${entry.name}` : entry.name);
+      } else if (entry.isFile() && /\.(md|mdx)$/i.test(entry.name)) {
+        const stem = entry.name.replace(/\.(md|mdx)$/i, '');
+        const id =
+          stem === 'index' && prefix
+            ? prefix
+            : prefix
+              ? `${prefix}/${stem}`
+              : stem;
+        results.push({ id, filePath: fullPath });
+      }
+    }
+  }
+
+  walk(dir, '');
+  return results;
 }

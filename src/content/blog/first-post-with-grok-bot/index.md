@@ -9,7 +9,7 @@ tags:
   - 協作
   - Astro
 slug: first-post-with-grok-bot
-heroImage: /uploads/first-post-with-grok-bot-hero.png
+heroImage: ./hero.png
 ---
 
 這不是一篇「AI 會取代工程師」的宣言,比較像實驗紀錄:我把公開的個人站 repo 交給 Grok Bot,請它在自己的遠端 Linux 上 clone、裝依賴、跑起 `astro dev`,再請它幫我起草這篇協作文。

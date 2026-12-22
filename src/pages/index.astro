@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContentImage from '@/components/ContentImage.astro';
 import Reveal from '@/components/Reveal.astro';
-import { postHref, siteAssetPath, TOPIC_LABELS } from '@/utils/permalinks';
+import { postHref, TOPIC_LABELS } from '@/utils/permalinks';
 
 const latestPosts = (await getCollection('blog'))
   .filter((post) => !post.data.draft)
@@ -24,17 +25,17 @@ const featuredSeriesIds = [
 ];
 
 const seriesCovers: Record<string, string> = {
-  architecture: '/images/wp/architecture.jpg',
-  javascript: '/images/wp/javascript.jpg',
-  react: '/images/wp/react.jpg',
-  frontend: '/images/wp/frontend.jpg',
-  csharp: '/images/wp/csharp.jpg',
-  python: '/images/wp/study-notes.jpg',
-  sql: '/images/wp/rdbms.jpg',
-  android: '/images/wp/android.jpg',
-  mis: '/images/wp/mis.jpg',
-  portfolio: '/images/wp/project.jpg',
-  'real-estate': '/images/wp/social-life.jpg',
+  architecture: '/images/brand/architecture.jpg',
+  javascript: '/images/brand/javascript.jpg',
+  react: '/images/brand/react.jpg',
+  frontend: '/images/brand/frontend.jpg',
+  csharp: '/images/brand/csharp.jpg',
+  python: '/images/brand/study-notes.jpg',
+  sql: '/images/brand/rdbms.jpg',
+  android: '/images/brand/android.jpg',
+  mis: '/images/brand/mis.jpg',
+  portfolio: '/images/brand/project.jpg',
+  'real-estate': '/images/brand/social-life.jpg',
 };
 
 const pillars = [
@@ -42,7 +43,7 @@ const pillars = [
     label: '程式',
     href: '/topics/software',
     description: '軟體工程筆記、系列合集與技術發展紀錄。',
-    image: '/images/wp/architecture.jpg',
+    image: '/images/brand/architecture.jpg',
     tags: ['系列', '作品', '筆記'],
   },
   {
@@ -50,14 +51,14 @@ const pillars = [
     href: '/topics/business',
     description:
       '各產業經銷、代理、顧問與現場經營紀錄，並涵蓋投資理財與房地產操作。',
-    image: '/images/wp/business-hero.jpg',
+    image: '/images/brand/business-hero.jpg',
     tags: ['商業經驗', '產業實務', '投資', '房地產'],
   },
   {
     label: '生活',
     href: '/topics/life',
     description: '聚會、社團、學習與生活體驗分享。',
-    image: '/images/wp/life-hero.jpg',
+    image: '/images/brand/life-hero.jpg',
     tags: ['聚會', '學習', '體驗'],
   },
 ] as const;
@@ -77,7 +78,7 @@ const featuredSeries = featuredSeriesIds
   <!-- Hero -->
   <section
     class="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ink bg-cover bg-center text-white"
-    style="background-image: linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.5)), url('/images/wp/hero.jpg')"
+    style="background-image: linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.5)), url('/images/brand/hero.jpg')"
   >
     <div
       class="relative z-10 mx-auto w-full max-w-site px-5 py-28 text-center sm:px-6 lg:px-8"
@@ -181,7 +182,7 @@ const featuredSeries = featuredSeriesIds
       <ul class="mt-12 grid gap-4 sm:grid-cols-2">
         {
           latestPosts.map((post, i) => {
-            const hero = siteAssetPath(post.data.heroImage);
+            const hero = post.data.heroImage;
             return (
             <li>
               <Reveal delay={i * 60} class="h-full">
@@ -191,9 +192,11 @@ const featuredSeries = featuredSeriesIds
                 >
                   {hero && (
                     <div class="w-28 shrink-0 overflow-hidden bg-paper sm:w-32 lg:w-36">
-                      <img
+                      <ContentImage
                         src={hero}
                         alt=""
+                        width={288}
+                        height={216}
                         class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
@@ -235,7 +238,7 @@ const featuredSeries = featuredSeriesIds
   <!-- Projects -->
   <section
     class="relative bg-cover bg-center text-white"
-    style="background-image: linear-gradient(rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.78)), url('/images/wp/project.jpg')"
+    style="background-image: linear-gradient(rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.78)), url('/images/brand/project.jpg')"
   >
     <div class="mx-auto max-w-site px-5 py-24 sm:px-6 lg:px-8">
       <Reveal>
@@ -261,7 +264,7 @@ const featuredSeries = featuredSeriesIds
   <!-- Featured series (software pillar) -->
   <section
     class="relative bg-cover bg-center"
-    style="background-image: linear-gradient(rgb(244 244 244 / 0.94), rgb(244 244 244 / 0.96)), url('/images/wp/study-notes.jpg')"
+    style="background-image: linear-gradient(rgb(244 244 244 / 0.94), rgb(244 244 244 / 0.96)), url('/images/brand/study-notes.jpg')"
   >
     <div class="mx-auto max-w-site px-5 py-20 sm:px-6 lg:px-8">
       <Reveal>
@@ -279,7 +282,7 @@ const featuredSeries = featuredSeriesIds
       <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           featuredSeries.map((s, i) => {
-            const cover = seriesCovers[s.id] || '/images/wp/study-notes.jpg';
+            const cover = seriesCovers[s.id] || '/images/brand/study-notes.jpg';
             return (
               <li>
                 <Reveal delay={i * 50}>

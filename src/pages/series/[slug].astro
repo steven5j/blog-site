@@ -25,14 +25,14 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const covers: Record<string, string> = {
-  architecture: '/images/wp/architecture.jpg',
-  javascript: '/images/wp/javascript.jpg',
-  react: '/images/wp/react.jpg',
-  frontend: '/images/wp/frontend.jpg',
-  portfolio: '/images/wp/project.jpg',
-  'real-estate': '/images/wp/social-life.jpg',
+  architecture: '/images/brand/architecture.jpg',
+  javascript: '/images/brand/javascript.jpg',
+  react: '/images/brand/react.jpg',
+  frontend: '/images/brand/frontend.jpg',
+  portfolio: '/images/brand/project.jpg',
+  'real-estate': '/images/brand/social-life.jpg',
 };
-const banner = covers[seriesId] || '/images/wp/study-notes.jpg';
+const banner = covers[seriesId] || '/images/brand/study-notes.jpg';
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>

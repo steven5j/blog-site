@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createUnlockHandler } from '../lib/protected-unlock.mjs';
-import { buildProtectedManifest } from './prepare-protected.mjs';
+import { createUnlockHandler } from '../../lib/protected-unlock.mjs';
+import { buildProtectedManifest } from '../prepare-protected.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '..', '..');
 
 function loadDevEnv() {
   const env = { ...process.env };

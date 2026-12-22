@@ -1,4 +1,14 @@
+import type { ImageMetadata } from 'astro';
 import type { CollectionEntry } from 'astro:content';
+
+/** Image value from content collections: Astro-optimized asset or public/external URL. */
+export type ContentImageSource = ImageMetadata | string;
+
+export function isImageMetadata(
+  src?: ContentImageSource,
+): src is ImageMetadata {
+  return typeof src === 'object' && src !== null && 'src' in src;
+}
 
 /** Zero-pad to 2 digits (month/day). */
 function pad2(n: number): string {
@@ -96,9 +106,10 @@ export function legacyPostPath(post: BlogEntry): string | null {
   return postPermalink(post.data.pubDate, post.id);
 }
 
-/** Normalize content `heroImage` to a site-root path (`/uploads/...`). */
-export function siteAssetPath(src?: string): string | undefined {
+/** Normalize content image (`ImageMetadata` or string) to a URL/site-root path. */
+export function siteAssetPath(src?: ContentImageSource): string | undefined {
   if (!src) return undefined;
+  if (isImageMetadata(src)) return src.src;
   const trimmed = src.trim();
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
   const withoutPublic = trimmed.replace(/^\/?public\//, '');

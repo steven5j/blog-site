@@ -1,9 +1,12 @@
 ---
+import ContentImage from '@/components/ContentImage.astro';
+import type { ContentImageSource } from '@/utils/permalinks';
+
 interface Props {
   title: string;
   summary: string;
   year?: number;
-  image?: string;
+  image?: ContentImageSource;
   link?: string;
   credlyUrl?: string;
   delay?: number;
@@ -41,11 +44,11 @@ const badgeHref = credlyUrl ?? link;
         rel={credlyUrl ? 'noopener noreferrer' : undefined}
         aria-label={`${title} 證照徽章`}
       >
-        <img
+        <ContentImage
           src={image}
           alt=""
-          width="140"
-          height="140"
+          width={140}
+          height={140}
           class="mx-auto h-28 w-28 object-contain transition duration-500 group-hover:scale-105 sm:h-32 sm:w-32"
           loading="lazy"
         />
